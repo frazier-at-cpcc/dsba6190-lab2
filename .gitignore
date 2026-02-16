@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Local data artifacts
+*.parquet
+*.log
+athena-results/
+output/
+
+# Lab scratch space
+tmp/

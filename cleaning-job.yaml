@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: trip-cleaning-batch
+spec:
+  parallelism: 3
+  completions: 3
+  completionMode: Indexed
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: cleaner
+          image: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/trip-cleaner:latest
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              month="$(printf "%02d" "$((JOB_COMPLETION_INDEX + 1))")"
+              python clean_trips.py \
+                --input "s3://dsba6190-yourname-lab2/raw/month=${month}/" \
+                --output "s3://dsba6190-yourname-lab2/cleaned/month=${month}/"
+          env:
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
