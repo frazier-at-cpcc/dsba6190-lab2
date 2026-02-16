@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>Case Study A: MetroMove — Building a Batch Analytics Platform for City Mobility Data</title>
+<style>
+/* ============================================================
+   UNC Charlotte Course HTML Theme
+   Maps uncc-course-pdf-theme.yml tokens to Asciidoctor HTML5
+   ============================================================ */
+
+/* --- Design Tokens (CSS Custom Properties) --- */
+:root {
+  /* Base */
+  --base-font-color: #101820;
+  --base-font-size: 16px;
+  --base-line-height: 1.6;
+  --link-color: #005035;
+  --link-hover-color: #003d28;
+
+  /* Headings */
+  --heading-color: #00563F;
+  --heading-line-height: 1.3;
+  --h1-font-size: 1.75rem;
+  --h2-font-size: 1.35rem;
+  --h3-font-size: 1.15rem;
+  --h4-font-size: 1rem;
+
+  /* Inline code */
+  --codespan-color: #2D4A3E;
+  --codespan-bg: #F0F3F2;
+  --codespan-border: #D2D8D5;
+
+  /* Code blocks */
+  --code-bg: #F3F5F5;
+  --code-border: #D2D8D5;
+  --code-font-size: 0.875rem;
+
+  /* Tables */
+  --table-border: #C8CFC9;
+  --table-head-bg: #005035;
+  --table-head-color: #FFFFFF;
+  --table-stripe-bg: #F8FAF9;
+
+  /* Ordered list markers */
+  --olist-marker-color: #005035;
+
+  /* TOC */
+  --toc-dot-color: #8A9A97;
+
+  /* Footer (print) */
+  --footer-color: #8A9A97;
+  --footer-border: #C8CFC9;
+
+  /* Admonition — Note */
+  --adm-note-bg: #E8F2EE;
+  --adm-note-border: #7AA593;
+  --adm-note-icon-color: #005035;
+  --adm-note-label-color: #00563F;
+
+  /* Admonition — Tip */
+  --adm-tip-bg: #E5F2F2;
+  --adm-tip-border: #5F9A9D;
+  --adm-tip-icon-color: #005B5E;
+  --adm-tip-label-color: #005B5E;
+
+  /* Admonition — Caution */
+  --adm-caution-bg: #F1E6B2;
+  --adm-caution-border: #A49665;
+  --adm-caution-icon-color: #5E532E;
+  --adm-caution-label-color: #5E532E;
+
+  /* Admonition — Warning */
+  --adm-warning-bg: #F2E7DA;
+  --adm-warning-border: #B9975B;
+  --adm-warning-icon-color: #654321;
+  --adm-warning-label-color: #654321;
+
+  /* Admonition — Important */
+  --adm-important-bg: #E4F1EC;
+  --adm-important-border: #00856A;
+  --adm-important-icon-color: #005845;
+  --adm-important-label-color: #005845;
+
+  /* Admonition — Artifact role (purple) */
+  --adm-artifact-bg: #EEE7F7;
+  --adm-artifact-border: #71509B;
+  --adm-artifact-icon-color: #4B2F75;
+  --adm-artifact-label-color: #4B2F75;
+
+  /* Cover page roles */
+  --cover-kicker-size: 0.85rem;
+  --cover-kicker-color: #005B5E;
+  --cover-lab-size: 2.25rem;
+  --cover-lab-color: #005035;
+  --cover-subtitle-size: 1.4rem;
+  --cover-subtitle-color: #101820;
+  --cover-services-size: 0.8rem;
+  --cover-services-color: #30454F;
+  --cover-dates-size: 0.8rem;
+  --cover-dates-color: #005B5E;
+  --cover-term-size: 1.1rem;
+  --cover-term-color: #005035;
+  --cover-location-size: 0.8rem;
+  --cover-location-color: #30454F;
+  --cover-instructor-size: 0.9rem;
+  --cover-instructor-color: #005035;
+
+  /* Font stacks */
+  --body-font: "Calluna", "Georgia", "Noto Serif", serif;
+  --heading-font: "Interstate", "Helvetica Neue", "Arial", sans-serif;
+  --mono-font: "IBM Plex Mono", "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+}
+
+/* --- @font-face: brand fonts (degrade gracefully if absent) --- */
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Interstate";
+  src: url("fonts/Interstate-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Interstate";
+  src: url("fonts/Interstate-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* --- Reset & Base Typography --- */
+html {
+  font-size: var(--base-font-size);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--body-font);
+  color: var(--base-font-color);
+  line-height: var(--base-line-height);
+  background: #fff;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout --- */
+#header, #content, #footnotes, #footer {
+  max-width: 52em;
+  margin: 0 auto;
+  padding: 0 1.25em;
+}
+
+#content {
+  margin-top: 1em;
+  margin-bottom: 1.5em;
+}
+
+/* --- Links --- */
+a {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+a:hover, a:focus {
+  color: var(--link-hover-color);
+}
+
+/* --- Headings --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+  margin-top: 1em;
+  margin-bottom: 0.6em;
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font-size: var(--h1-font-size); }
+h2 { font-size: var(--h2-font-size); margin-top: 1.6em; }
+h3 { font-size: var(--h3-font-size); margin-top: 1.2em; }
+h4 { font-size: var(--h4-font-size); }
+
+/* Section dividers */
+.sect1 + .sect1 {
+  border-top: 1px solid #e7e7e9;
+  padding-top: 0.5em;
+}
+
+/* --- Paragraphs --- */
+p {
+  margin: 0 0 0.75em;
+  line-height: var(--base-line-height);
+}
+
+/* --- Inline Code --- */
+:not(pre):not([class^="L"]) > code {
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  color: var(--codespan-color);
+  background: var(--codespan-bg);
+  border: 0.4px solid var(--codespan-border);
+  border-radius: 2px;
+  padding: 0.15em 0.4em;
+  word-spacing: -0.15em;
+}
+
+/* --- Code Blocks --- */
+.listingblock pre,
+.literalblock pre {
+  font-family: var(--mono-font);
+  font-size: var(--code-font-size);
+  line-height: 1.4;
+  background: var(--code-bg);
+  border: 0.6px solid var(--code-border);
+  border-radius: 2px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  color: var(--base-font-color);
+}
+
+.listingblock pre code,
+.literalblock pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* --- Tables --- */
+table.tableblock {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0.5px solid var(--table-border);
+  margin-bottom: 1.25em;
+}
+
+table.tableblock thead th {
+  background: var(--table-head-bg);
+  color: var(--table-head-color);
+  font-weight: 700;
+  padding: 0.5em 0.625em;
+  text-align: left;
+  border: 0.5px solid var(--table-border);
+}
+
+table.tableblock td {
+  padding: 0.5em 0.625em;
+  border: 0.5px solid var(--table-border);
+  vertical-align: top;
+}
+
+table.tableblock tr:nth-child(even) {
+  background: var(--table-stripe-bg);
+}
+
+table.tableblock p.tableblock {
+  margin: 0;
+}
+
+/* --- Ordered Lists (task steps) --- */
+.olist.arabic ol {
+  counter-reset: none;
+  padding-left: 1.5em;
+}
+
+.olist.arabic ol > li {
+  margin-bottom: 0.4em;
+  line-height: var(--base-line-height);
+}
+
+.olist.arabic ol > li::marker {
+  color: var(--olist-marker-color);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+/* Unordered lists */
+.ulist ul {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+.ulist ul > li {
+  margin-bottom: 0.3em;
+}
+
+/* --- TOC --- */
+#toc {
+  border: 1px solid #e0e0dc;
+  background: #f8f8f7;
+  border-radius: 4px;
+  padding: 1em 1.25em;
+  margin-bottom: 1.5em;
+}
+
+#toctitle {
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  color: var(--heading-color);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.6em;
+}
+
+#toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#toc ul ul {
+  padding-left: 1em;
+}
+
+#toc li {
+  line-height: 1.35;
+  margin-top: 0.35em;
+}
+
+#toc a {
+  text-decoration: none;
+  color: var(--base-font-color);
+}
+#toc a:hover {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+/* --- Admonition Blocks (shared base) --- */
+.admonitionblock > table {
+  border-collapse: separate;
+  border: none;
+  background: none;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.25em;
+}
+
+.admonitionblock > table td.icon {
+  text-align: center;
+  width: 60px;
+  vertical-align: top;
+  padding: 0.75em 0.5em;
+}
+
+.admonitionblock > table td.icon .title {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-top: 0.3em;
+}
+
+.admonitionblock > table td.icon [class^="fa icon-"] {
+  font-size: 1.8em;
+  text-shadow: none;
+}
+
+/* Font Awesome icon mappings (matches PDF theme icons) */
+.admonitionblock td.icon .icon-note::before {
+  content: "\f05a"; /* fa-info-circle */
+}
+.admonitionblock td.icon .icon-tip::before {
+  content: "\f144"; /* fa-play-circle */
+}
+.admonitionblock td.icon .icon-caution::before {
+  content: "\f071"; /* fa-exclamation-triangle */
+}
+.admonitionblock td.icon .icon-warning::before {
+  content: "\f06a"; /* fa-exclamation-circle */
+}
+.admonitionblock td.icon .icon-important::before {
+  content: "\f0f3"; /* fa-bell */
+}
+
+.admonitionblock > table td.content {
+  padding: 0.75em 1em 0.75em 0.75em;
+  border-left: 2px solid;
+  color: var(--base-font-color);
+}
+
+.admonitionblock > table td.content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Admonition: Note --- */
+.admonitionblock.note > table {
+  background: var(--adm-note-bg);
+}
+.admonitionblock.note > table td.content {
+  border-left-color: var(--adm-note-border);
+}
+.admonitionblock.note td.icon .title {
+  color: var(--adm-note-label-color);
+}
+.admonitionblock.note td.icon [class^="fa icon-"] {
+  color: var(--adm-note-icon-color);
+}
+
+/* --- Admonition: Tip --- */
+.admonitionblock.tip > table {
+  background: var(--adm-tip-bg);
+}
+.admonitionblock.tip > table td.content {
+  border-left-color: var(--adm-tip-border);
+}
+.admonitionblock.tip td.icon .title {
+  color: var(--adm-tip-label-color);
+}
+.admonitionblock.tip td.icon [class^="fa icon-"] {
+  color: var(--adm-tip-icon-color);
+  text-shadow: none;
+}
+
+/* --- Admonition: Caution --- */
+.admonitionblock.caution > table {
+  background: var(--adm-caution-bg);
+}
+.admonitionblock.caution > table td.content {
+  border-left-color: var(--adm-caution-border);
+}
+.admonitionblock.caution td.icon .title {
+  color: var(--adm-caution-label-color);
+}
+.admonitionblock.caution td.icon [class^="fa icon-"] {
+  color: var(--adm-caution-icon-color);
+}
+
+/* --- Admonition: Warning --- */
+.admonitionblock.warning > table {
+  background: var(--adm-warning-bg);
+}
+.admonitionblock.warning > table td.content {
+  border-left-color: var(--adm-warning-border);
+}
+.admonitionblock.warning td.icon .title {
+  color: var(--adm-warning-label-color);
+}
+.admonitionblock.warning td.icon [class^="fa icon-"] {
+  color: var(--adm-warning-icon-color);
+}
+
+/* --- Admonition: Important --- */
+.admonitionblock.important > table {
+  background: var(--adm-important-bg);
+}
+.admonitionblock.important > table td.content {
+  border-left-color: var(--adm-important-border);
+}
+.admonitionblock.important td.icon .title {
+  color: var(--adm-important-label-color);
+}
+.admonitionblock.important td.icon [class^="fa icon-"] {
+  color: var(--adm-important-icon-color);
+}
+
+/* --- Admonition: Artifact role (purple override) --- */
+.admonitionblock.important.artifact > table {
+  background: var(--adm-artifact-bg);
+}
+.admonitionblock.important.artifact > table td.content {
+  border-left-color: var(--adm-artifact-border);
+}
+.admonitionblock.important.artifact td.icon .title {
+  color: var(--adm-artifact-label-color);
+}
+.admonitionblock.important.artifact td.icon [class^="fa icon-"] {
+  color: var(--adm-artifact-icon-color);
+}
+
+/* --- Cover Page Roles --- */
+.paragraph.cover_kicker,
+.paragraph.cover_lab,
+.paragraph.cover_subtitle,
+.paragraph.cover_services,
+.paragraph.cover_dates,
+.paragraph.cover_term,
+.paragraph.cover_location,
+.paragraph.cover_instructor {
+  text-align: center;
+  margin-bottom: 0.25em;
+}
+
+.paragraph.cover_kicker p {
+  font-size: var(--cover-kicker-size);
+  font-weight: 700;
+  color: var(--cover-kicker-color);
+}
+
+.paragraph.cover_lab p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-lab-size);
+  font-weight: 700;
+  color: var(--cover-lab-color);
+  margin-top: 0.3em;
+  margin-bottom: 0.15em;
+}
+
+.paragraph.cover_subtitle p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-subtitle-size);
+  font-weight: 700;
+  color: var(--cover-subtitle-color);
+  margin-bottom: 0.5em;
+}
+
+.paragraph.cover_services p {
+  font-size: var(--cover-services-size);
+  color: var(--cover-services-color);
+  margin-bottom: 0.75em;
+}
+
+.paragraph.cover_dates p {
+  font-size: var(--cover-dates-size);
+  font-weight: 700;
+  color: var(--cover-dates-color);
+}
+
+.paragraph.cover_term p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-term-size);
+  font-weight: 700;
+  color: var(--cover-term-color);
+  margin-top: 0.5em;
+}
+
+.paragraph.cover_location p {
+  font-size: var(--cover-location-size);
+  color: var(--cover-location-color);
+}
+
+.paragraph.cover_instructor p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-instructor-size);
+  font-weight: 700;
+  color: var(--cover-instructor-color);
+  margin-top: 0.4em;
+  margin-bottom: 1em;
+}
+
+/* --- Images --- */
+.imageblock {
+  margin-bottom: 1.25em;
+}
+.imageblock img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Block titles --- */
+.admonitionblock td.content > .title,
+.listingblock > .title,
+.literalblock > .title,
+.tableblock > .title,
+.paragraph > .title,
+.olist > .title,
+.ulist > .title {
+  font-style: italic;
+  color: var(--heading-color);
+  font-size: 0.95rem;
+  margin-bottom: 0.25em;
+}
+
+/* --- Page breaks (for screen: visual separator; for print: actual break) --- */
+div[style*="page-break-after"] {
+  border-bottom: 1px dashed #C8CFC9;
+  margin: 2em 0;
+}
+
+/* --- Footer --- */
+#footer {
+  background: none;
+  border-top: 0.5px solid var(--footer-border);
+  padding: 0.75em 1.25em;
+  margin-top: 2em;
+}
+
+#footer-text {
+  color: var(--footer-color);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* --- Print Styles --- */
+@media print {
+  body {
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+
+  @page {
+    size: Letter;
+    margin: 0.75in 0.85in;
+  }
+
+  #header, #content, #footnotes, #footer {
+    max-width: none;
+    padding: 0;
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+
+  /* Print page breaks */
+  div[style*="page-break-after"] {
+    border: none;
+    margin: 0;
+    page-break-after: always;
+  }
+
+  h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .admonitionblock > table,
+  .listingblock pre {
+    page-break-inside: avoid;
+  }
+
+  /* Print footer */
+  #footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 0.5px solid var(--footer-border);
+  }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article">
+<div id="header">
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph cover_kicker">
+<p>DSBA 6190 • Cloud Computing for Data Analysis</p>
+</div>
+<div class="paragraph cover_lab">
+<p><strong>Case Study A</strong></p>
+</div>
+<div class="paragraph cover_subtitle">
+<p>MetroMove: Building a Batch Analytics Platform for City Mobility Data</p>
+</div>
+<div class="paragraph cover_term">
+<p>Spring 2026</p>
+</div>
+<div class="paragraph cover_location">
+<p>UNC Charlotte</p>
+</div>
+<div class="paragraph cover_instructor">
+<p>Dr. Frazier Smith</p>
+</div>
+<div style="page-break-after: always;"></div>
+<div id="toc" class="toc">
+<div id="toctitle" class="title">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_background">Background</a></li>
+<li><a href="#_the_problem">The Problem</a></li>
+<li><a href="#_data_landscape">Data Landscape</a></li>
+<li><a href="#_current_architecture_and_its_failures">Current Architecture and Its Failures</a></li>
+<li><a href="#_requirements_for_a_new_architecture">Requirements for a New Architecture</a></li>
+<li><a href="#_the_architecture_you_will_analyze">The Architecture You Will Analyze</a>
+<ul class="sectlevel2">
+<li><a href="#_stage_1_raw_landing">Stage 1: Raw Landing</a></li>
+<li><a href="#_stage_2_cleaning_containerized_jobs">Stage 2: Cleaning (Containerized Jobs)</a></li>
+<li><a href="#_stage_3_aggregation_distributed_spark">Stage 3: Aggregation (Distributed Spark)</a></li>
+<li><a href="#_stage_4_serving_serverless_sql">Stage 4: Serving (Serverless SQL)</a></li>
+</ul>
+</li>
+<li><a href="#_what_you_should_prepare_to_discuss">What You Should Prepare to Discuss</a></li>
+<li><a href="#_cross_cloud_reference">Cross-Cloud Reference</a></li>
+</ul>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_background">Background</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>MetroMove is a city transportation authority that operates a fleet of 14,000 vehicles across buses, streetcars, and ride-share partnerships. The analytics team — six data analysts and two data engineers — is responsible for producing daily performance reports that the operations division uses to allocate vehicles, adjust routes, and set pricing for the following day.</p>
+</div>
+<div class="paragraph">
+<p>The team currently receives raw trip data from three sources: the internal dispatch system, a GPS telemetry feed, and a third-party fare processing vendor. Each source delivers files to an S3 bucket (or Cloud Storage bucket) overnight, typically between 11:00 PM and 4:00 AM. On a normal day, this amounts to roughly 40–60 million trip records totaling 8–12 GB of compressed CSV files. On holidays and event days, volume can spike to 90 million records.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_problem">The Problem</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The operations team needs three categories of insight available by 7:00 AM every morning:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Demand analysis.</strong> Trip counts, ride duration distributions, and peak-hour identification broken down by zone and vehicle type.</p>
+</li>
+<li>
+<p><strong>Fare performance.</strong> Revenue per zone, average fare by trip category, and fare adjustment recommendations based on demand-to-supply ratios.</p>
+</li>
+<li>
+<p><strong>Zone-level service quality.</strong> Wait times, trip completion rates, and vehicle utilization by geographic zone. These metrics feed a service-level scorecard that operations reviews each morning.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The current process relies on a set of Python scripts running on a single EC2 instance. One engineer maintains these scripts manually. When the instance runs out of memory on high-volume days, the scripts crash and the reports are late. When a script is updated, the previous version is overwritten with no record of what changed. Last month, a pandas version mismatch between the engineer&#8217;s laptop and the server caused the fare calculations to silently produce incorrect averages for three days before anyone noticed.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_data_landscape">Data Landscape</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 23%;">
+<col style="width: 26%;">
+<col style="width: 26%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Source</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Daily Volume</th>
+<th class="tableblock halign-left valign-top">Arrival Window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dispatch system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CSV (pipe-delimited)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20–30M records</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11 PM – 2 AM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GPS telemetry</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JSON lines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15–25M records</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Continuous, batched hourly</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fare processor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CSV</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5–10M records</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 AM – 4 AM</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The dispatch and fare data share a <code>trip_id</code> field. The GPS data links to dispatch records via a <code>vehicle_id</code> and timestamp window. Zone assignments require a spatial lookup against a reference table of 847 geographic zones.</p>
+</div>
+<div class="paragraph">
+<p>Raw files have known quality issues. The dispatch system occasionally emits duplicate records for trips that cross zone boundaries. The GPS feed drops timestamps for about 2% of records during high-traffic periods. The fare processor uses a different timezone convention than the other two sources and sometimes delivers partial files that are completed in a second delivery an hour later.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_current_architecture_and_its_failures">Current Architecture and Its Failures</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The existing setup is straightforward: a cron job triggers a bash script at 4:30 AM on a single r5.2xlarge EC2 instance. The bash script calls four Python scripts in sequence:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>ingest.py</strong> — copies raw files from the landing bucket to a working directory</p>
+</li>
+<li>
+<p><strong>clean.py</strong> — deduplicates dispatch records, fills missing GPS timestamps via interpolation, normalizes timezones, and drops malformed rows</p>
+</li>
+<li>
+<p><strong>transform.py</strong> — joins the three sources on <code>trip_id</code> and <code>vehicle_id</code>, performs the spatial zone lookup, and computes the aggregated metrics</p>
+</li>
+<li>
+<p><strong>export.py</strong> — writes summary tables to a PostgreSQL database that powers a Tableau dashboard</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This pipeline has failed in several distinct ways over the past quarter:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Memory exhaustion.</strong> On three separate occasions, <code>transform.py</code> attempted to load the full joined dataset into a single pandas DataFrame. On high-volume days, the instance ran out of its 64 GB of RAM and the process was killed. The team learned about the failure when analysts reported missing dashboards at 7:15 AM.</p>
+</li>
+<li>
+<p><strong>Silent correctness errors.</strong> The pandas version mismatch described above caused <code>mean()</code> to handle null values differently than expected. Fare averages were approximately 4% too high for three days. The error was discovered only because a senior analyst noticed that Tuesday&#8217;s numbers were suspiciously close to Monday&#8217;s despite a known demand drop.</p>
+</li>
+<li>
+<p><strong>No partial recovery.</strong> When <code>clean.py</code> fails halfway through, the entire pipeline must rerun from scratch. A failure at 5:45 AM on data that takes 90 minutes to process means the reports cannot be ready by 7:00 AM. There is no mechanism to reprocess only the failed portion.</p>
+</li>
+<li>
+<p><strong>Deployment drift.</strong> The engineer who maintains the scripts installs packages and updates code directly on the EC2 instance. There is no version control for the deployed environment. When a second engineer attempted to set up a staging copy, the scripts produced different output because of library version differences.</p>
+</li>
+</ul>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_requirements_for_a_new_architecture">Requirements for a New Architecture</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The analytics leadership has defined the following requirements for a replacement system:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Requirement</th>
+<th class="tableblock halign-left valign-top">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deadline</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All three report categories queryable by 6:45 AM, with a 15-minute buffer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reproducibility</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any past day&#8217;s output can be regenerated exactly from the same raw inputs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Partial recovery</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A failure in one data source&#8217;s processing must not require reprocessing the others</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scalability</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Handle 2× current volume without architectural changes (planned fleet expansion)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cost discipline</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compute resources should not run when no work exists</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Analyst access</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analysts query results using SQL without managing infrastructure</p></td>
+</tr>
+</tbody>
+</table>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_architecture_you_will_analyze">The Architecture You Will Analyze</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The proposed replacement organizes the pipeline into four stages. During class, you will evaluate why each stage uses a particular compute pattern and where the architecture makes deliberate tradeoffs.</p>
+</div>
+<div class="sect2">
+<h3 id="_stage_1_raw_landing">Stage 1: Raw Landing</h3>
+<div class="paragraph">
+<p>Raw files from all three sources land in partitioned object storage (S3 or Cloud Storage). Each source writes to a date-partitioned prefix: <code>s3://metromove-raw/dispatch/2026-02-15/</code>, <code>s3://metromove-raw/gps/2026-02-15/</code>, and so on. No transformation occurs at this stage. Files are stored as-is to preserve an immutable audit trail.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_stage_2_cleaning_containerized_jobs">Stage 2: Cleaning (Containerized Jobs)</h3>
+<div class="paragraph">
+<p>A separate container image exists for each data source. The dispatch cleaner handles deduplication and schema normalization. The GPS cleaner fills missing timestamps and drops corrupt records. The fare cleaner normalizes timezones and reconciles partial deliveries.</p>
+</div>
+<div class="paragraph">
+<p>Each container reads from one date partition of one source and writes cleaned Parquet files to a staging bucket. The containers are designed to be idempotent: running the dispatch cleaner twice on the same 2026-02-15 partition produces identical output. This makes retries safe.</p>
+</div>
+<div class="paragraph">
+<p>An orchestrator launches up to 30 cleaning containers in parallel — one per source per partition — as Kubernetes Jobs. If the GPS cleaner for February 15 fails, only that specific job is retried. The dispatch and fare cleaning results remain untouched.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_stage_3_aggregation_distributed_spark">Stage 3: Aggregation (Distributed Spark)</h3>
+<div class="paragraph">
+<p>Once cleaning completes, a Spark job runs on an ephemeral cluster (EMR or Dataproc). This job joins the three cleaned datasets on <code>trip_id</code> and <code>vehicle_id</code>, performs the spatial zone lookup against the 847-zone reference table, and computes the aggregated metrics: demand counts, fare statistics, and service quality scores.</p>
+</div>
+<div class="paragraph">
+<p>The join is the most resource-intensive operation. Dispatch-to-fare joins are straightforward (shared <code>trip_id</code>), but GPS-to-dispatch joins require a windowed match on <code>vehicle_id</code> and timestamp, which produces a large intermediate shuffle. On high-volume days, this shuffle can exceed 50 GB.</p>
+</div>
+<div class="paragraph">
+<p>The Spark cluster spins up, processes the job, and shuts down. It runs for approximately 25–40 minutes on a normal day. The cluster does not persist between runs.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_stage_4_serving_serverless_sql">Stage 4: Serving (Serverless SQL)</h3>
+<div class="paragraph">
+<p>The aggregated output is written as partitioned Parquet files to a curated bucket. A table definition in AWS Glue Catalog (or BigQuery) makes this data queryable via Athena or BigQuery SQL. Analysts write ad-hoc queries and connect Tableau dashboards directly to this layer.</p>
+</div>
+<div class="paragraph">
+<p>Partitioning by date and zone reduces query scan volume. An analyst looking at zone-level performance for a single day scans only that partition rather than the full dataset.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_you_should_prepare_to_discuss">What You Should Prepare to Discuss</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Guiding Questions</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Why are the cleaning containers separated by data source rather than combined into a single container? What would change if they were combined?</p>
+</li>
+<li>
+<p>If the GPS cleaner for February 15 fails at 5:30 AM, trace the recovery path. What reruns? What must not be touched? How does the 6:45 AM deadline affect your options?</p>
+</li>
+<li>
+<p>The Spark aggregation job produces a 50+ GB shuffle on high-volume days. Why is this workload a poor fit for containerized Kubernetes Jobs? What changes about the failure mode?</p>
+</li>
+<li>
+<p>The team chose ephemeral Spark clusters over a persistent cluster. What cost and reliability tradeoffs does this introduce?</p>
+</li>
+<li>
+<p>An analyst notices that Tuesday&#8217;s zone-level wait times look implausible. How would you verify whether the problem is in the raw data, the cleaning stage, or the aggregation stage? What would you need from the architecture to do this quickly?</p>
+</li>
+</ol>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_cross_cloud_reference">Cross-Cloud Reference</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This architecture can be implemented on either platform. The functional intent of each component is what matters for discussion — the service names are implementation details.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 36%;">
+<col style="width: 32%;">
+<col style="width: 32%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Stage</th>
+<th class="tableblock halign-left valign-top">AWS</th>
+<th class="tableblock halign-left valign-top">Google Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Raw &amp; curated storage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Storage</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cleaning containers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EKS Jobs / ECS Tasks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GKE Jobs / Cloud Run Jobs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spark aggregation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EMR (ephemeral)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dataproc (ephemeral)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SQL serving layer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Athena + Glue Catalog</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BigQuery</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-02-16 15:43:52 -0500
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>Case Study B: VaultPay — Near-Real-Time Fraud Detection for a Payment Processor</title>
+<style>
+/* ============================================================
+   UNC Charlotte Course HTML Theme
+   Maps uncc-course-pdf-theme.yml tokens to Asciidoctor HTML5
+   ============================================================ */
+
+/* --- Design Tokens (CSS Custom Properties) --- */
+:root {
+  /* Base */
+  --base-font-color: #101820;
+  --base-font-size: 16px;
+  --base-line-height: 1.6;
+  --link-color: #005035;
+  --link-hover-color: #003d28;
+
+  /* Headings */
+  --heading-color: #00563F;
+  --heading-line-height: 1.3;
+  --h1-font-size: 1.75rem;
+  --h2-font-size: 1.35rem;
+  --h3-font-size: 1.15rem;
+  --h4-font-size: 1rem;
+
+  /* Inline code */
+  --codespan-color: #2D4A3E;
+  --codespan-bg: #F0F3F2;
+  --codespan-border: #D2D8D5;
+
+  /* Code blocks */
+  --code-bg: #F3F5F5;
+  --code-border: #D2D8D5;
+  --code-font-size: 0.875rem;
+
+  /* Tables */
+  --table-border: #C8CFC9;
+  --table-head-bg: #005035;
+  --table-head-color: #FFFFFF;
+  --table-stripe-bg: #F8FAF9;
+
+  /* Ordered list markers */
+  --olist-marker-color: #005035;
+
+  /* TOC */
+  --toc-dot-color: #8A9A97;
+
+  /* Footer (print) */
+  --footer-color: #8A9A97;
+  --footer-border: #C8CFC9;
+
+  /* Admonition — Note */
+  --adm-note-bg: #E8F2EE;
+  --adm-note-border: #7AA593;
+  --adm-note-icon-color: #005035;
+  --adm-note-label-color: #00563F;
+
+  /* Admonition — Tip */
+  --adm-tip-bg: #E5F2F2;
+  --adm-tip-border: #5F9A9D;
+  --adm-tip-icon-color: #005B5E;
+  --adm-tip-label-color: #005B5E;
+
+  /* Admonition — Caution */
+  --adm-caution-bg: #F1E6B2;
+  --adm-caution-border: #A49665;
+  --adm-caution-icon-color: #5E532E;
+  --adm-caution-label-color: #5E532E;
+
+  /* Admonition — Warning */
+  --adm-warning-bg: #F2E7DA;
+  --adm-warning-border: #B9975B;
+  --adm-warning-icon-color: #654321;
+  --adm-warning-label-color: #654321;
+
+  /* Admonition — Important */
+  --adm-important-bg: #E4F1EC;
+  --adm-important-border: #00856A;
+  --adm-important-icon-color: #005845;
+  --adm-important-label-color: #005845;
+
+  /* Admonition — Artifact role (purple) */
+  --adm-artifact-bg: #EEE7F7;
+  --adm-artifact-border: #71509B;
+  --adm-artifact-icon-color: #4B2F75;
+  --adm-artifact-label-color: #4B2F75;
+
+  /* Cover page roles */
+  --cover-kicker-size: 0.85rem;
+  --cover-kicker-color: #005B5E;
+  --cover-lab-size: 2.25rem;
+  --cover-lab-color: #005035;
+  --cover-subtitle-size: 1.4rem;
+  --cover-subtitle-color: #101820;
+  --cover-services-size: 0.8rem;
+  --cover-services-color: #30454F;
+  --cover-dates-size: 0.8rem;
+  --cover-dates-color: #005B5E;
+  --cover-term-size: 1.1rem;
+  --cover-term-color: #005035;
+  --cover-location-size: 0.8rem;
+  --cover-location-color: #30454F;
+  --cover-instructor-size: 0.9rem;
+  --cover-instructor-color: #005035;
+
+  /* Font stacks */
+  --body-font: "Calluna", "Georgia", "Noto Serif", serif;
+  --heading-font: "Interstate", "Helvetica Neue", "Arial", sans-serif;
+  --mono-font: "IBM Plex Mono", "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+}
+
+/* --- @font-face: brand fonts (degrade gracefully if absent) --- */
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Calluna";
+  src: url("fonts/Calluna-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Interstate";
+  src: url("fonts/Interstate-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Interstate";
+  src: url("fonts/Interstate-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* --- Reset & Base Typography --- */
+html {
+  font-size: var(--base-font-size);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--body-font);
+  color: var(--base-font-color);
+  line-height: var(--base-line-height);
+  background: #fff;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout --- */
+#header, #content, #footnotes, #footer {
+  max-width: 52em;
+  margin: 0 auto;
+  padding: 0 1.25em;
+}
+
+#content {
+  margin-top: 1em;
+  margin-bottom: 1.5em;
+}
+
+/* --- Links --- */
+a {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+a:hover, a:focus {
+  color: var(--link-hover-color);
+}
+
+/* --- Headings --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+  margin-top: 1em;
+  margin-bottom: 0.6em;
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font-size: var(--h1-font-size); }
+h2 { font-size: var(--h2-font-size); margin-top: 1.6em; }
+h3 { font-size: var(--h3-font-size); margin-top: 1.2em; }
+h4 { font-size: var(--h4-font-size); }
+
+/* Section dividers */
+.sect1 + .sect1 {
+  border-top: 1px solid #e7e7e9;
+  padding-top: 0.5em;
+}
+
+/* --- Paragraphs --- */
+p {
+  margin: 0 0 0.75em;
+  line-height: var(--base-line-height);
+}
+
+/* --- Inline Code --- */
+:not(pre):not([class^="L"]) > code {
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  color: var(--codespan-color);
+  background: var(--codespan-bg);
+  border: 0.4px solid var(--codespan-border);
+  border-radius: 2px;
+  padding: 0.15em 0.4em;
+  word-spacing: -0.15em;
+}
+
+/* --- Code Blocks --- */
+.listingblock pre,
+.literalblock pre {
+  font-family: var(--mono-font);
+  font-size: var(--code-font-size);
+  line-height: 1.4;
+  background: var(--code-bg);
+  border: 0.6px solid var(--code-border);
+  border-radius: 2px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  color: var(--base-font-color);
+}
+
+.listingblock pre code,
+.literalblock pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* --- Tables --- */
+table.tableblock {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0.5px solid var(--table-border);
+  margin-bottom: 1.25em;
+}
+
+table.tableblock thead th {
+  background: var(--table-head-bg);
+  color: var(--table-head-color);
+  font-weight: 700;
+  padding: 0.5em 0.625em;
+  text-align: left;
+  border: 0.5px solid var(--table-border);
+}
+
+table.tableblock td {
+  padding: 0.5em 0.625em;
+  border: 0.5px solid var(--table-border);
+  vertical-align: top;
+}
+
+table.tableblock tr:nth-child(even) {
+  background: var(--table-stripe-bg);
+}
+
+table.tableblock p.tableblock {
+  margin: 0;
+}
+
+/* --- Ordered Lists (task steps) --- */
+.olist.arabic ol {
+  counter-reset: none;
+  padding-left: 1.5em;
+}
+
+.olist.arabic ol > li {
+  margin-bottom: 0.4em;
+  line-height: var(--base-line-height);
+}
+
+.olist.arabic ol > li::marker {
+  color: var(--olist-marker-color);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+/* Unordered lists */
+.ulist ul {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+.ulist ul > li {
+  margin-bottom: 0.3em;
+}
+
+/* --- TOC --- */
+#toc {
+  border: 1px solid #e0e0dc;
+  background: #f8f8f7;
+  border-radius: 4px;
+  padding: 1em 1.25em;
+  margin-bottom: 1.5em;
+}
+
+#toctitle {
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  color: var(--heading-color);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.6em;
+}
+
+#toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#toc ul ul {
+  padding-left: 1em;
+}
+
+#toc li {
+  line-height: 1.35;
+  margin-top: 0.35em;
+}
+
+#toc a {
+  text-decoration: none;
+  color: var(--base-font-color);
+}
+#toc a:hover {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+/* --- Admonition Blocks (shared base) --- */
+.admonitionblock > table {
+  border-collapse: separate;
+  border: none;
+  background: none;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.25em;
+}
+
+.admonitionblock > table td.icon {
+  text-align: center;
+  width: 60px;
+  vertical-align: top;
+  padding: 0.75em 0.5em;
+}
+
+.admonitionblock > table td.icon .title {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-top: 0.3em;
+}
+
+.admonitionblock > table td.icon [class^="fa icon-"] {
+  font-size: 1.8em;
+  text-shadow: none;
+}
+
+/* Font Awesome icon mappings (matches PDF theme icons) */
+.admonitionblock td.icon .icon-note::before {
+  content: "\f05a"; /* fa-info-circle */
+}
+.admonitionblock td.icon .icon-tip::before {
+  content: "\f144"; /* fa-play-circle */
+}
+.admonitionblock td.icon .icon-caution::before {
+  content: "\f071"; /* fa-exclamation-triangle */
+}
+.admonitionblock td.icon .icon-warning::before {
+  content: "\f06a"; /* fa-exclamation-circle */
+}
+.admonitionblock td.icon .icon-important::before {
+  content: "\f0f3"; /* fa-bell */
+}
+
+.admonitionblock > table td.content {
+  padding: 0.75em 1em 0.75em 0.75em;
+  border-left: 2px solid;
+  color: var(--base-font-color);
+}
+
+.admonitionblock > table td.content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Admonition: Note --- */
+.admonitionblock.note > table {
+  background: var(--adm-note-bg);
+}
+.admonitionblock.note > table td.content {
+  border-left-color: var(--adm-note-border);
+}
+.admonitionblock.note td.icon .title {
+  color: var(--adm-note-label-color);
+}
+.admonitionblock.note td.icon [class^="fa icon-"] {
+  color: var(--adm-note-icon-color);
+}
+
+/* --- Admonition: Tip --- */
+.admonitionblock.tip > table {
+  background: var(--adm-tip-bg);
+}
+.admonitionblock.tip > table td.content {
+  border-left-color: var(--adm-tip-border);
+}
+.admonitionblock.tip td.icon .title {
+  color: var(--adm-tip-label-color);
+}
+.admonitionblock.tip td.icon [class^="fa icon-"] {
+  color: var(--adm-tip-icon-color);
+  text-shadow: none;
+}
+
+/* --- Admonition: Caution --- */
+.admonitionblock.caution > table {
+  background: var(--adm-caution-bg);
+}
+.admonitionblock.caution > table td.content {
+  border-left-color: var(--adm-caution-border);
+}
+.admonitionblock.caution td.icon .title {
+  color: var(--adm-caution-label-color);
+}
+.admonitionblock.caution td.icon [class^="fa icon-"] {
+  color: var(--adm-caution-icon-color);
+}
+
+/* --- Admonition: Warning --- */
+.admonitionblock.warning > table {
+  background: var(--adm-warning-bg);
+}
+.admonitionblock.warning > table td.content {
+  border-left-color: var(--adm-warning-border);
+}
+.admonitionblock.warning td.icon .title {
+  color: var(--adm-warning-label-color);
+}
+.admonitionblock.warning td.icon [class^="fa icon-"] {
+  color: var(--adm-warning-icon-color);
+}
+
+/* --- Admonition: Important --- */
+.admonitionblock.important > table {
+  background: var(--adm-important-bg);
+}
+.admonitionblock.important > table td.content {
+  border-left-color: var(--adm-important-border);
+}
+.admonitionblock.important td.icon .title {
+  color: var(--adm-important-label-color);
+}
+.admonitionblock.important td.icon [class^="fa icon-"] {
+  color: var(--adm-important-icon-color);
+}
+
+/* --- Admonition: Artifact role (purple override) --- */
+.admonitionblock.important.artifact > table {
+  background: var(--adm-artifact-bg);
+}
+.admonitionblock.important.artifact > table td.content {
+  border-left-color: var(--adm-artifact-border);
+}
+.admonitionblock.important.artifact td.icon .title {
+  color: var(--adm-artifact-label-color);
+}
+.admonitionblock.important.artifact td.icon [class^="fa icon-"] {
+  color: var(--adm-artifact-icon-color);
+}
+
+/* --- Cover Page Roles --- */
+.paragraph.cover_kicker,
+.paragraph.cover_lab,
+.paragraph.cover_subtitle,
+.paragraph.cover_services,
+.paragraph.cover_dates,
+.paragraph.cover_term,
+.paragraph.cover_location,
+.paragraph.cover_instructor {
+  text-align: center;
+  margin-bottom: 0.25em;
+}
+
+.paragraph.cover_kicker p {
+  font-size: var(--cover-kicker-size);
+  font-weight: 700;
+  color: var(--cover-kicker-color);
+}
+
+.paragraph.cover_lab p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-lab-size);
+  font-weight: 700;
+  color: var(--cover-lab-color);
+  margin-top: 0.3em;
+  margin-bottom: 0.15em;
+}
+
+.paragraph.cover_subtitle p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-subtitle-size);
+  font-weight: 700;
+  color: var(--cover-subtitle-color);
+  margin-bottom: 0.5em;
+}
+
+.paragraph.cover_services p {
+  font-size: var(--cover-services-size);
+  color: var(--cover-services-color);
+  margin-bottom: 0.75em;
+}
+
+.paragraph.cover_dates p {
+  font-size: var(--cover-dates-size);
+  font-weight: 700;
+  color: var(--cover-dates-color);
+}
+
+.paragraph.cover_term p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-term-size);
+  font-weight: 700;
+  color: var(--cover-term-color);
+  margin-top: 0.5em;
+}
+
+.paragraph.cover_location p {
+  font-size: var(--cover-location-size);
+  color: var(--cover-location-color);
+}
+
+.paragraph.cover_instructor p {
+  font-family: var(--heading-font);
+  font-size: var(--cover-instructor-size);
+  font-weight: 700;
+  color: var(--cover-instructor-color);
+  margin-top: 0.4em;
+  margin-bottom: 1em;
+}
+
+/* --- Images --- */
+.imageblock {
+  margin-bottom: 1.25em;
+}
+.imageblock img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Block titles --- */
+.admonitionblock td.content > .title,
+.listingblock > .title,
+.literalblock > .title,
+.tableblock > .title,
+.paragraph > .title,
+.olist > .title,
+.ulist > .title {
+  font-style: italic;
+  color: var(--heading-color);
+  font-size: 0.95rem;
+  margin-bottom: 0.25em;
+}
+
+/* --- Page breaks (for screen: visual separator; for print: actual break) --- */
+div[style*="page-break-after"] {
+  border-bottom: 1px dashed #C8CFC9;
+  margin: 2em 0;
+}
+
+/* --- Footer --- */
+#footer {
+  background: none;
+  border-top: 0.5px solid var(--footer-border);
+  padding: 0.75em 1.25em;
+  margin-top: 2em;
+}
+
+#footer-text {
+  color: var(--footer-color);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* --- Print Styles --- */
+@media print {
+  body {
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+
+  @page {
+    size: Letter;
+    margin: 0.75in 0.85in;
+  }
+
+  #header, #content, #footnotes, #footer {
+    max-width: none;
+    padding: 0;
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+
+  /* Print page breaks */
+  div[style*="page-break-after"] {
+    border: none;
+    margin: 0;
+    page-break-after: always;
+  }
+
+  h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .admonitionblock > table,
+  .listingblock pre {
+    page-break-inside: avoid;
+  }
+
+  /* Print footer */
+  #footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 0.5px solid var(--footer-border);
+  }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article">
+<div id="header">
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph cover_kicker">
+<p>DSBA 6190 • Cloud Computing for Data Analysis</p>
+</div>
+<div class="paragraph cover_lab">
+<p><strong>Case Study B</strong></p>
+</div>
+<div class="paragraph cover_subtitle">
+<p>VaultPay: Near-Real-Time Fraud Detection for a Payment Processor</p>
+</div>
+<div class="paragraph cover_term">
+<p>Spring 2026</p>
+</div>
+<div class="paragraph cover_location">
+<p>UNC Charlotte</p>
+</div>
+<div class="paragraph cover_instructor">
+<p>Dr. Frazier Smith</p>
+</div>
+<div style="page-break-after: always;"></div>
+<div id="toc" class="toc">
+<div id="toctitle" class="title">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_background">Background</a></li>
+<li><a href="#_the_problem">The Problem</a>
+<ul class="sectlevel2">
+<li><a href="#_requirement_1_real_time_alerting">Requirement 1: Real-Time Alerting</a></li>
+<li><a href="#_requirement_2_batch_reconciliation_and_model_retraining">Requirement 2: Batch Reconciliation and Model Retraining</a></li>
+</ul>
+</li>
+<li><a href="#_transaction_data">Transaction Data</a></li>
+<li><a href="#_why_a_single_pipeline_cannot_work">Why a Single Pipeline Cannot Work</a></li>
+<li><a href="#_the_proposed_architecture">The Proposed Architecture</a>
+<ul class="sectlevel2">
+<li><a href="#_track_1_real_time_detection_always_on">Track 1: Real-Time Detection (Always-On)</a></li>
+<li><a href="#_track_2_batch_reconciliation_scheduled">Track 2: Batch Reconciliation (Scheduled)</a></li>
+</ul>
+</li>
+<li><a href="#_operational_realities">Operational Realities</a>
+<ul class="sectlevel2">
+<li><a href="#_cost_profile">Cost Profile</a></li>
+<li><a href="#_failure_modes">Failure Modes</a></li>
+<li><a href="#_model_updates">Model Updates</a></li>
+</ul>
+</li>
+<li><a href="#_what_you_should_prepare_to_discuss">What You Should Prepare to Discuss</a></li>
+<li><a href="#_cross_cloud_reference">Cross-Cloud Reference</a></li>
+</ul>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_background">Background</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>VaultPay processes credit and debit card transactions for a network of 23,000 merchants across the southeastern United States. The company handles an average of 1.2 million transactions per day, with peaks during lunch hours (11 AM–1 PM) and evening retail (5–8 PM) that can reach 4,000 transactions per minute. On major shopping days, sustained volume can triple.</p>
+</div>
+<div class="paragraph">
+<p>VaultPay&#8217;s fraud operations team consists of twelve analysts who investigate flagged transactions and a four-person data engineering group that maintains the detection infrastructure. The company estimates that every minute of delay between a fraudulent transaction and an analyst receiving an alert costs an average of $2,300 in additional fraudulent charges, because a stolen card used successfully once is typically used again within minutes.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_problem">The Problem</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>VaultPay has two distinct analytical requirements that operate on fundamentally different timescales:</p>
+</div>
+<div class="sect2">
+<h3 id="_requirement_1_real_time_alerting">Requirement 1: Real-Time Alerting</h3>
+<div class="paragraph">
+<p>When a transaction arrives, VaultPay needs to evaluate it against a fraud scoring model and, if the score exceeds a threshold, route an alert to the fraud operations team. The target is for this entire sequence — event arrival to analyst notification — to complete within two minutes. Transactions that take longer than two minutes to evaluate are effectively missed, because the card can be used multiple times in that window.</p>
+</div>
+<div class="paragraph">
+<p>The scoring model considers several features: the transaction amount relative to the cardholder&#8217;s typical spending, the geographic distance from the cardholder&#8217;s last known location, the merchant category, the time of day, and whether the card has been used at that merchant before. Some of these features require lookups against a cardholder profile that is updated nightly.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_requirement_2_batch_reconciliation_and_model_retraining">Requirement 2: Batch Reconciliation and Model Retraining</h3>
+<div class="paragraph">
+<p>At the end of each day, the fraud team needs a complete reconciliation of all transactions, including those that were flagged, those that were not flagged but later reported as fraudulent by cardholders, and the outcomes of analyst investigations. This reconciliation feeds three downstream processes:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Compliance reporting.</strong> Regulators require a daily summary of flagged transactions, false positive rates, and investigation outcomes. This report must be generated by 9:00 AM the following morning.</p>
+</li>
+<li>
+<p><strong>Model retraining.</strong> The fraud scoring model is retrained weekly using the previous week&#8217;s labeled data (confirmed fraud vs. legitimate transactions). Training data preparation requires joining transaction records with investigation outcomes and cardholder dispute filings.</p>
+</li>
+<li>
+<p><strong>Performance dashboards.</strong> The fraud operations manager reviews daily dashboards showing detection rates, false positive rates, average time-to-alert, and analyst workload distribution.</p>
+</li>
+</ol>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_transaction_data">Transaction Data</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28%;">
+<col style="width: 36%;">
+<col style="width: 36%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Data Element</th>
+<th class="tableblock halign-left valign-top">Characteristics</th>
+<th class="tableblock halign-left valign-top">Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transaction events</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Card ID, merchant, amount, location, timestamp, category code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Streaming; arrives within seconds of swipe</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cardholder profiles</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spending history, home location, typical merchants, risk tier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Updated nightly in batch; ~4M profiles</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Investigation outcomes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analyst decision (confirmed fraud, false positive, escalated)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Written throughout the day as analysts close cases</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cardholder disputes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Self-reported fraud from cardholders calling their bank</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arrives in daily batch file from partner banks, typically by 6 AM</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_why_a_single_pipeline_cannot_work">Why a Single Pipeline Cannot Work</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The team&#8217;s initial instinct was to build one system that handles everything. During planning, they realized this is not feasible, and the reasoning is worth understanding.</p>
+</div>
+<div class="paragraph">
+<p>A batch pipeline that runs once per hour would process transactions in bulk, score them, and generate alerts. But an hourly cadence means that a fraudulent transaction occurring at 2:01 PM would not be evaluated until 3:00 PM at the earliest — a 59-minute delay. At $2,300 per minute of delay, the cost of that latency gap is prohibitive. Even a 15-minute batch window is too slow given the two-minute target.</p>
+</div>
+<div class="paragraph">
+<p>A streaming pipeline that processes every transaction in real time could satisfy the alerting requirement. But streaming systems are designed for event-at-a-time processing, not for the kind of large-scale joins and aggregations that compliance reporting and model retraining require. Joining a full day&#8217;s transactions with investigation outcomes and dispute filings is a batch workload: you need all the data from the day before you can produce a complete reconciliation. Attempting this in a streaming system adds enormous complexity for no latency benefit, since the compliance report has a 9:00 AM deadline, not a two-minute one.</p>
+</div>
+<div class="paragraph">
+<p>The architecture therefore splits into two tracks that share data but operate independently.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_proposed_architecture">The Proposed Architecture</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_track_1_real_time_detection_always_on">Track 1: Real-Time Detection (Always-On)</h3>
+<div class="paragraph">
+<p>Transaction events flow from VaultPay&#8217;s payment gateway into a streaming ingestion layer (Kinesis Data Streams on AWS, or Pub/Sub on Google Cloud). A stream processing application reads each event, enriches it with the cardholder&#8217;s profile from a fast lookup store, computes the feature vector, and passes it to the scoring service.</p>
+</div>
+<div class="paragraph">
+<p>The scoring service is a containerized application that loads the current fraud model and returns a risk score for each transaction. It runs as a persistent deployment (on EKS or GKE) with multiple replicas to handle peak throughput. When a score exceeds the alerting threshold, the service publishes an alert to a queue that the fraud operations dashboard consumes.</p>
+</div>
+<div class="paragraph">
+<p>Every processed transaction — whether flagged or not — is also written to a "scored transactions" topic in the streaming layer. This scored event stream becomes the input for the batch track.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_track_2_batch_reconciliation_scheduled">Track 2: Batch Reconciliation (Scheduled)</h3>
+<div class="paragraph">
+<p>A nightly batch job reads the scored transaction stream (landed in object storage as Parquet files throughout the day), joins it with investigation outcomes from the case management system and cardholder dispute filings from partner banks, and produces the reconciled dataset.</p>
+</div>
+<div class="paragraph">
+<p>This job runs on an ephemeral Spark cluster. The reconciliation join is moderately heavy: 1.2 million transaction records joined with ~15,000 investigation records and ~3,000 dispute filings. The output is a labeled dataset where each transaction is tagged as confirmed-fraud, false-positive, true-negative, or unresolved.</p>
+</div>
+<div class="paragraph">
+<p>From the reconciled dataset, three downstream consumers read:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Compliance report generator</strong> — a containerized job that formats the regulatory submission and deposits it in a secure bucket by 8:30 AM.</p>
+</li>
+<li>
+<p><strong>Model training pipeline</strong> — a weekly Spark job that aggregates seven days of labeled data, engineers training features, and outputs a dataset for the ML team&#8217;s training workflow.</p>
+</li>
+<li>
+<p><strong>Dashboard refresh</strong> — the reconciled data is registered in the SQL serving layer (Athena or BigQuery) for the operations manager&#8217;s daily dashboard.</p>
+</li>
+</ul>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_operational_realities">Operational Realities</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_cost_profile">Cost Profile</h3>
+<div class="paragraph">
+<p>The always-on streaming track is VaultPay&#8217;s largest infrastructure expense for this system. The stream processing application, the scoring service replicas, and the fast lookup store all run continuously. During off-peak hours (midnight to 6 AM), transaction volume drops to about 200 per minute, but the infrastructure still runs at a baseline capacity to maintain the two-minute SLA. The team estimated that the streaming track costs roughly 4× what an equivalent batch-only system would cost.</p>
+</div>
+<div class="paragraph">
+<p>The batch track is comparatively inexpensive. The Spark cluster runs for approximately 35 minutes per night. The compliance report container runs for under 10 minutes. Both shut down after completion.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_failure_modes">Failure Modes</h3>
+<div class="paragraph">
+<p>The two tracks fail differently, and recovery looks different for each.</p>
+</div>
+<div class="paragraph">
+<p>If the scoring service goes down, incoming transactions are not scored and alerts are not generated. The stream processing layer buffers unprocessed events, but the two-minute SLA is violated for every transaction that arrives during the outage. Recovery requires restarting the scoring service and reprocessing the buffered events — but alerts for those transactions will be late, and some fraudulent charges may have already occurred.</p>
+</div>
+<div class="paragraph">
+<p>If the nightly Spark job fails, the compliance report is delayed. This is serious but not catastrophic in the same way: the 9:00 AM deadline has more slack than a two-minute window, and the Spark job can be restarted. The raw data in object storage is immutable, so retries produce the same output.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_model_updates">Model Updates</h3>
+<div class="paragraph">
+<p>When the ML team produces a new version of the fraud scoring model, the containerized scoring service must be updated. This is a deployment operation: a new container image is built with the updated model weights, tested against a validation set, and deployed to the scoring service replicas. The use of immutable image tags ensures that the team can identify exactly which model version was running at any point in time — critical for audit trails when regulators ask why a particular transaction was or was not flagged.</p>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_you_should_prepare_to_discuss">What You Should Prepare to Discuss</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Guiding Questions</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Map each component of this architecture to the four tradeoff axes (speed, cost, governance, reliability). Where does this design accept a worse score on one axis to gain on another?</p>
+</li>
+<li>
+<p>The streaming track runs 24/7 even when volume is low. What alternatives could reduce cost during off-peak hours? What risks would those alternatives introduce to the two-minute SLA?</p>
+</li>
+<li>
+<p>The scoring service is containerized and deployed with immutable image tags. Why does this matter for a fraud detection system specifically? What would go wrong with mutable tags?</p>
+</li>
+<li>
+<p>The cardholder profile store is updated nightly in batch, but the scoring service reads it in real time. What happens when a cardholder&#8217;s spending pattern changes significantly during the day? How would you characterize this as a tradeoff?</p>
+</li>
+<li>
+<p>If you had to add a third track — a weekly feature pipeline for demand forecasting — where would it read from, what compute pattern would it use, and what scheduling dependencies would it have on the other two tracks?</p>
+</li>
+</ol>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_cross_cloud_reference">Cross-Cloud Reference</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 36%;">
+<col style="width: 32%;">
+<col style="width: 32%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">AWS</th>
+<th class="tableblock halign-left valign-top">Google Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Streaming ingestion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kinesis Data Streams</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pub/Sub</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stream processing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kinesis Data Analytics / Flink on EMR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dataflow (Apache Beam)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scoring service</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EKS (persistent deployment)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GKE (persistent deployment)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fast profile lookup</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DynamoDB or ElastiCache</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bigtable or Memorystore</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Batch reconciliation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EMR Spark (ephemeral)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dataproc Spark (ephemeral)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SQL serving layer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Athena + Glue Catalog</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BigQuery</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-02-16 15:45:08 -0500
+</div>
+</div>
+</body>
+</html>
