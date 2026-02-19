@@ -697,124 +697,6 @@ div[style*="page-break-after"] {
 
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<style>
-pre.rouge table td { padding: 5px; }
-pre.rouge table pre { margin: 0; }
-pre.rouge, pre.rouge .w {
-  color: #24292f;
-  background-color: #f6f8fa;
-}
-pre.rouge .k, pre.rouge .kd, pre.rouge .kn, pre.rouge .kp, pre.rouge .kr, pre.rouge .kt, pre.rouge .kv {
-  color: #cf222e;
-}
-pre.rouge .gr {
-  color: #f6f8fa;
-}
-pre.rouge .gd {
-  color: #82071e;
-  background-color: #ffebe9;
-}
-pre.rouge .nb {
-  color: #953800;
-}
-pre.rouge .nc {
-  color: #953800;
-}
-pre.rouge .no {
-  color: #953800;
-}
-pre.rouge .nn {
-  color: #953800;
-}
-pre.rouge .sr {
-  color: #116329;
-}
-pre.rouge .na {
-  color: #116329;
-}
-pre.rouge .nt {
-  color: #116329;
-}
-pre.rouge .gi {
-  color: #116329;
-  background-color: #dafbe1;
-}
-pre.rouge .ges {
-  font-weight: bold;
-  font-style: italic;
-}
-pre.rouge .kc {
-  color: #0550ae;
-}
-pre.rouge .l, pre.rouge .ld, pre.rouge .m, pre.rouge .mb, pre.rouge .mf, pre.rouge .mh, pre.rouge .mi, pre.rouge .il, pre.rouge .mo, pre.rouge .mx {
-  color: #0550ae;
-}
-pre.rouge .sb {
-  color: #0550ae;
-}
-pre.rouge .bp {
-  color: #0550ae;
-}
-pre.rouge .ne {
-  color: #0550ae;
-}
-pre.rouge .nl {
-  color: #0550ae;
-}
-pre.rouge .py {
-  color: #0550ae;
-}
-pre.rouge .nv, pre.rouge .vc, pre.rouge .vg, pre.rouge .vi, pre.rouge .vm {
-  color: #0550ae;
-}
-pre.rouge .o, pre.rouge .ow {
-  color: #0550ae;
-}
-pre.rouge .gh {
-  color: #0550ae;
-  font-weight: bold;
-}
-pre.rouge .gu {
-  color: #0550ae;
-  font-weight: bold;
-}
-pre.rouge .s, pre.rouge .sa, pre.rouge .sc, pre.rouge .dl, pre.rouge .sd, pre.rouge .s2, pre.rouge .se, pre.rouge .sh, pre.rouge .sx, pre.rouge .s1, pre.rouge .ss {
-  color: #0a3069;
-}
-pre.rouge .nd {
-  color: #8250df;
-}
-pre.rouge .nf, pre.rouge .fm {
-  color: #8250df;
-}
-pre.rouge .err {
-  color: #f6f8fa;
-  background-color: #82071e;
-}
-pre.rouge .c, pre.rouge .ch, pre.rouge .cd, pre.rouge .cm, pre.rouge .cp, pre.rouge .cpf, pre.rouge .c1, pre.rouge .cs {
-  color: #6e7781;
-}
-pre.rouge .gl {
-  color: #6e7781;
-}
-pre.rouge .gt {
-  color: #6e7781;
-}
-pre.rouge .ni {
-  color: #24292f;
-}
-pre.rouge .si {
-  color: #24292f;
-}
-pre.rouge .ge {
-  color: #24292f;
-  font-style: italic;
-}
-pre.rouge .gs {
-  color: #24292f;
-  font-weight: bold;
-}
-</style>
 </head>
 <body class="article">
 <div id="header">
@@ -829,13 +711,13 @@ pre.rouge .gs {
 <p><strong>AWS Lab 2</strong></p>
 </div>
 <div class="paragraph cover_subtitle">
-<p>Distributed Computing</p>
+<p>Distributed Computing for Data Processing</p>
+</div>
+<div class="paragraph cover_services">
+<p>Docker • Amazon ECR • Amazon EKS • Amazon EMR (Spark) • Amazon Athena • AWS Glue Data Catalog</p>
 </div>
 <div class="paragraph cover_term">
 <p>Spring 2026</p>
-</div>
-<div class="paragraph cover_location">
-<p>UNC Charlotte</p>
 </div>
 <div class="paragraph cover_instructor">
 <p>Dr. Frazier Smith</p>
@@ -891,14 +773,6 @@ pre.rouge .gs {
 <li><a href="#_deliverables_4">Deliverables</a></li>
 </ul>
 </li>
-<li><a href="#_part_5_submission">Part 5: Submission</a>
-<ul class="sectlevel3">
-<li><a href="#_submission_structure">Submission Structure</a></li>
-<li><a href="#_artifact_checklist">Artifact Checklist</a></li>
-<li><a href="#_readme">README</a></li>
-<li><a href="#_submission_instructions">Submission Instructions</a></li>
-</ul>
-</li>
 <li><a href="#_final_cleanup">Final Cleanup</a></li>
 <li><a href="#_grading_rubric_75_points">Grading Rubric (75 points)</a></li>
 </ul>
@@ -913,6 +787,9 @@ pre.rouge .gs {
 <div class="sectionbody">
 <div class="paragraph">
 <p><strong>Services:</strong> Docker, Amazon ECR, Amazon EKS, Amazon EMR (Spark), Amazon Athena, AWS Glue Data Catalog</p>
+</div>
+<div class="paragraph">
+<p><strong>Schedule:</strong> Begin Week 5 (Feb 9) • Due Week 7 (Feb 23)</p>
 </div>
 <div class="paragraph">
 <p><strong>Points:</strong> 75</p>
@@ -940,7 +817,11 @@ pre.rouge .gs {
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">EKS</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Must use LabEksClusterRole (not LabRole) for both the cluster role and the node group role.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EKS cluster and node IAM roles are pre-provisioned with CloudFormation-generated names (e.g. <code>…LabEksClusterRole-XXXX</code>). Use <code>aws iam list-roles</code> to discover the actual role ARNs. Use <code>LabRole</code> as the node instance role (it includes S3 access needed by the cleaning pods).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EKS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OIDC provider creation is blocked. Use <code>withOIDC: false</code> in the eksctl config.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">EMR</p></td>
@@ -1070,14 +951,14 @@ pre.rouge .gs {
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash"><span class="c"># You can upload via the S3 console (drag and drop) or from CloudShell:</span>
-<span class="c"># Script and sample data (for Part 1 testing)</span>
-aws s3 <span class="nb">cp </span>clean_trips.py s3://dsba6190-yourname-lab2/
-aws s3 <span class="nb">cp </span>sample_trips.csv s3://dsba6190-yourname-lab2/
-<span class="c"># Monthly partitions (for Part 2 — upload now while you have the files)</span>
-aws s3 <span class="nb">cp </span>trips_2023_01.csv s3://dsba6190-yourname-lab2/raw/month<span class="o">=</span>01/
-aws s3 <span class="nb">cp </span>trips_2023_02.csv s3://dsba6190-yourname-lab2/raw/month<span class="o">=</span>02/
-aws s3 <span class="nb">cp </span>trips_2023_03.csv s3://dsba6190-yourname-lab2/raw/month<span class="o">=</span>03/</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash"># You can upload via the S3 console (drag and drop) or from CloudShell:
+# Script and sample data (for Part 1 testing)
+aws s3 cp clean_trips.py s3://dsba6190-yourname-lab2/
+aws s3 cp sample_trips.csv s3://dsba6190-yourname-lab2/
+# Monthly partitions (for Part 2 — upload now while you have the files)
+aws s3 cp trips_2023_01.csv s3://dsba6190-yourname-lab2/raw/month=01/
+aws s3 cp trips_2023_02.csv s3://dsba6190-yourname-lab2/raw/month=02/
+aws s3 cp trips_2023_03.csv s3://dsba6190-yourname-lab2/raw/month=03/</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1085,8 +966,8 @@ aws s3 <span class="nb">cp </span>trips_2023_03.csv s3://dsba6190-yourname-lab2/
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">aws s3 <span class="nb">cp </span>spark_aggregations.py s3://dsba6190-yourname-lab2/scripts/
-aws s3 <span class="nb">cp </span>zone_lookup.csv s3://dsba6190-yourname-lab2/reference/</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">aws s3 cp spark_aggregations.py s3://dsba6190-yourname-lab2/scripts/
+aws s3 cp zone_lookup.csv s3://dsba6190-yourname-lab2/reference/</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1098,7 +979,7 @@ aws s3 <span class="nb">cp </span>zone_lookup.csv s3://dsba6190-yourname-lab2/re
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="text">Name: lab2-docker-build
+<pre class="highlight"><code class="language-text" data-lang="text">Name: lab2-docker-build
 AMI: Amazon Linux 2023 (Quick Start, first option)
 Instance type: t3.small
 Key pair: vockey
@@ -1120,7 +1001,7 @@ IAM instance profile: LabInstanceProfile</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">ssh <span class="nt">-i</span> ~/.ssh/labsuser.pem ec2-user@&lt;public-ip&gt;</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">ssh -i ~/.ssh/labsuser.pem ec2-user@&lt;public-ip&gt;</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1132,11 +1013,11 @@ IAM instance profile: LabInstanceProfile</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">docker <span class="nt">--version</span>
-<span class="c"># Should output Docker version 2x.x.x or similar</span>
-<span class="nb">mkdir</span> ~/lab2 <span class="o">&amp;&amp;</span> <span class="nb">cd</span> ~/lab2
-aws s3 <span class="nb">cp </span>s3://dsba6190-yourname-lab2/clean_trips.py <span class="nb">.</span>
-aws s3 <span class="nb">cp </span>s3://dsba6190-yourname-lab2/sample_trips.csv .</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">docker --version
+# Should output Docker version 2x.x.x or similar
+mkdir ~/lab2 &amp;&amp; cd ~/lab2
+aws s3 cp s3://dsba6190-yourname-lab2/clean_trips.py .
+aws s3 cp s3://dsba6190-yourname-lab2/sample_trips.csv .</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1148,11 +1029,11 @@ aws s3 <span class="nb">cp </span>s3://dsba6190-yourname-lab2/sample_trips.csv .
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="dockerfile"><span class="k">FROM</span><span class="s"> python:3.11-slim</span>
-<span class="k">WORKDIR</span><span class="s"> /app</span>
-<span class="k">RUN </span>pip <span class="nb">install</span> <span class="nt">--no-cache-dir</span> pandas pyarrow boto3
-<span class="k">COPY</span><span class="s"> clean_trips.py .</span>
-<span class="k">ENTRYPOINT</span><span class="s"> ["python", "clean_trips.py"]</span></code></pre>
+<pre class="highlight"><code class="language-dockerfile" data-lang="dockerfile">FROM python:3.11-slim
+WORKDIR /app
+RUN pip install --no-cache-dir pandas pyarrow boto3
+COPY clean_trips.py .
+ENTRYPOINT ["python", "clean_trips.py"]</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1164,17 +1045,39 @@ aws s3 <span class="nb">cp </span>s3://dsba6190-yourname-lab2/sample_trips.csv .
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">docker build <span class="nt">-t</span> trip-cleaner:latest <span class="nb">.</span>
-<span class="c"># Test with local files mounted (not S3) for quick validation</span>
-docker run <span class="nt">--rm</span> <span class="se">\</span>
-<span class="nt">-v</span> ~/lab2:/data <span class="se">\</span>
-trip-cleaner:latest <span class="se">\</span>
-<span class="nt">--input</span> /data/sample_trips.csv <span class="se">\</span>
-<span class="nt">--output</span> /data/cleaned_sample.parquet</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">docker build -t trip-cleaner:latest .
+# Test with local files mounted (not S3) for quick validation
+docker run --rm \
+-v ~/lab2:/data \
+trip-cleaner:latest \
+--input /data/sample_trips.csv \
+--output /data/cleaned_sample.parquet</code></pre>
 </div>
 </div>
 <div class="paragraph">
 <p>The script should print a summary: input row count, rows dropped by each filter (nulls, duration outliers, distance outliers), and final output row count. Verify the output Parquet file was created.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Apple Silicon (M1/M2/M3/M4) Mac users:</strong> If you are building locally on a Mac with Apple Silicon instead of the EC2 instance, add <code>--platform linux/amd64</code> to the build command so the image is compatible with EKS nodes (which run x86_64):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">docker build --platform linux/amd64 -t trip-cleaner:latest .</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without this flag, the container will crash with <code>exec format error</code> when EKS tries to run it.</p>
+</div>
+</td>
+</tr>
+</table>
 </div>
 <div class="admonitionblock important artifact">
 <table>
@@ -1202,24 +1105,24 @@ trip-cleaner:latest <span class="se">\</span>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash"><span class="c"># Check which identity your shell is using for ECR API calls</span>
+<pre class="highlight"><code class="language-bash" data-lang="bash"># Check which identity your shell is using for ECR API calls
 aws sts get-caller-identity
-<span class="c"># If needed, configure console user credentials in this shell:</span>
-<span class="c"># aws configure</span>
-<span class="c"># Get your AWS account ID</span>
-<span class="nv">ACCOUNT_ID</span><span class="o">=</span><span class="si">$(</span>aws sts get-caller-identity <span class="nt">--query</span> Account <span class="nt">--output</span> text<span class="si">)</span>
-<span class="nv">REGION</span><span class="o">=</span>us-east-1
-<span class="c"># Create the repository</span>
-aws ecr create-repository <span class="nt">--repository-name</span> trip-cleaner <span class="nt">--region</span> <span class="nv">$REGION</span>
-<span class="c"># Authenticate Docker to ECR</span>
-aws ecr get-login-password <span class="nt">--region</span> <span class="nv">$REGION</span> | <span class="se">\</span>
-docker login <span class="nt">--username</span> AWS <span class="nt">--password-stdin</span> <span class="se">\</span>
-<span class="nv">$ACCOUNT_ID</span>.dkr.ecr.<span class="nv">$REGION</span>.amazonaws.com
-<span class="c"># Tag and push</span>
-docker tag trip-cleaner:latest <span class="se">\</span>
-<span class="nv">$ACCOUNT_ID</span>.dkr.ecr.<span class="nv">$REGION</span>.amazonaws.com/trip-cleaner:latest
-docker push <span class="se">\</span>
-<span class="nv">$ACCOUNT_ID</span>.dkr.ecr.<span class="nv">$REGION</span>.amazonaws.com/trip-cleaner:latest</code></pre>
+# If needed, configure console user credentials in this shell:
+# aws configure
+# Get your AWS account ID
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+REGION=us-east-1
+# Create the repository
+aws ecr create-repository --repository-name trip-cleaner --region $REGION
+# Authenticate Docker to ECR
+aws ecr get-login-password --region $REGION | \
+docker login --username AWS --password-stdin \
+$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com
+# Tag and push
+docker tag trip-cleaner:latest \
+$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com/trip-cleaner:latest
+docker push \
+$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com/trip-cleaner:latest</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1369,44 +1272,71 @@ docker push <span class="se">\</span>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash"><span class="c"># Download eksctl</span>
-curl <span class="nt">-sLO</span> <span class="s2">"https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_amd64.tar.gz"</span>
-<span class="nb">tar</span> <span class="nt">-xzf</span> eksctl_Linux_amd64.tar.gz
-<span class="c"># Install to home directory (persists across CloudShell sessions)</span>
-<span class="nb">mkdir</span> <span class="nt">-p</span> ~/bin
-<span class="nb">mv </span>eksctl ~/bin/
-<span class="nb">export </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$HOME</span>/bin:<span class="nv">$PATH</span>
-<span class="c"># Add to .bashrc so it's available in future sessions</span>
-<span class="nb">echo</span> <span class="s1">'export PATH=$HOME/bin:$PATH'</span> <span class="o">&gt;&gt;</span> ~/.bashrc
+<pre class="highlight"><code class="language-bash" data-lang="bash"># Download eksctl
+curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_amd64.tar.gz"
+tar -xzf eksctl_Linux_amd64.tar.gz
+# Install to home directory (persists across CloudShell sessions)
+mkdir -p ~/bin
+mv eksctl ~/bin/
+export PATH=$HOME/bin:$PATH
+# Add to .bashrc so it's available in future sessions
+echo 'export PATH=$HOME/bin:$PATH' &gt;&gt; ~/.bashrc
 eksctl version</code></pre>
 </div>
 </div>
 <div class="olist arabic">
 <ol class="arabic" start="2">
 <li>
-<p>Create the EKS cluster with a managed node group:</p>
+<p>Create the EKS cluster with a managed node group. Because eksctl requires a YAML config file (not CLI flags) to specify IAM roles, first look up the actual role ARNs and create a cluster configuration file.</p>
+<div class="paragraph">
+<p>The Learner Lab provisions EKS roles via CloudFormation, so their names include random suffixes (e.g. <code>…LabEksClusterRole-venj6xO8MhkV</code>). You must discover the real names dynamically. Additionally, the dedicated <code>LabEksNodeRole</code> does not have S3 permissions, so we use <code>LabRole</code> as the node instance role instead — it includes the S3 access your cleaning pods need.</p>
+</div>
 </li>
 </ol>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash"><span class="nv">ACCOUNT_ID</span><span class="o">=</span><span class="si">$(</span>aws sts get-caller-identity <span class="nt">--query</span> Account <span class="nt">--output</span> text<span class="si">)</span>
-<span class="nv">EKS_ROLE_ARN</span><span class="o">=</span>arn:aws:iam::<span class="nv">$ACCOUNT_ID</span>:role/LabEksClusterRole
+<pre class="highlight"><code class="language-bash" data-lang="bash">ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 
-eksctl create cluster <span class="se">\</span>
-<span class="nt">--name</span> lab2-cluster <span class="se">\</span>
-<span class="nt">--region</span> us-east-1 <span class="se">\</span>
-<span class="nt">--nodegroup-name</span> data-nodes <span class="se">\</span>
-<span class="nt">--node-type</span> t3.medium <span class="se">\</span>
-<span class="nt">--nodes</span> 2 <span class="se">\</span>
-<span class="nt">--managed</span> <span class="se">\</span>
-<span class="nt">--with-oidc</span> <span class="se">\</span>
-<span class="nt">--role-arn</span> <span class="nv">$EKS_ROLE_ARN</span> <span class="se">\</span>
-<span class="nt">--node-role</span> <span class="nv">$EKS_ROLE_ARN</span></code></pre>
+# Discover the CloudFormation-generated cluster role ARN
+EKS_CLUSTER_ROLE_ARN=$(aws iam list-roles \
+  --query "Roles[?contains(RoleName, 'LabEksClusterRole')].Arn | [0]" \
+  --output text)
+echo "Cluster role: $EKS_CLUSTER_ROLE_ARN"
+
+# Use LabRole for node instances (has S3 access via VocLabPolicies)
+NODE_ROLE_ARN=$(aws iam get-role --role-name LabRole \
+  --query 'Role.Arn' --output text)
+echo "Node role:    $NODE_ROLE_ARN"
+
+cat &lt;&lt;EOF &gt; cluster-config.yaml
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: lab2-cluster
+  region: us-east-1
+iam:
+  withOIDC: false
+  serviceRoleARN: ${EKS_CLUSTER_ROLE_ARN}
+managedNodeGroups:
+  - name: data-nodes
+    instanceType: t3.medium
+    desiredCapacity: 2
+    iam:
+      instanceRoleARN: ${NODE_ROLE_ARN}
+EOF</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>This takes approximately 15 minutes. The eksctl tool provisions the cluster, VPC networking, and node group. When complete, it automatically configures kubectl. The explicit role flags align with the Learner Lab requirement to use <code>LabEksClusterRole</code> for both cluster and node access.</p>
+<p>Then create the cluster:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">eksctl create cluster -f cluster-config.yaml</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This takes approximately 15 minutes. The eksctl tool provisions the cluster, VPC networking, and node group. When complete, it automatically configures kubectl. The config file uses <code>LabEksClusterRole</code> (discovered dynamically) as the cluster service role and <code>LabRole</code> as the node instance role. OIDC is disabled because the Learner Lab does not grant the <code>iam:CreateOpenIDConnectProvider</code> permission, and it is not needed here — the pods inherit S3 access through the node instance role (<code>LabRole</code>).</p>
 </div>
 <div class="admonitionblock caution">
 <table>
@@ -1431,8 +1361,8 @@ eksctl create cluster <span class="se">\</span>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">kubectl get nodes
-<span class="c"># Should show 2 nodes with STATUS = Ready</span></code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">kubectl get nodes
+# Should show 2 nodes with STATUS = Ready</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1447,34 +1377,34 @@ eksctl create cluster <span class="se">\</span>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">batch/v1</span>
-<span class="na">kind</span><span class="pi">:</span> <span class="s">Job</span>
-<span class="na">metadata</span><span class="pi">:</span>
-  <span class="na">name</span><span class="pi">:</span> <span class="s">trip-cleaning-batch</span>
-<span class="na">spec</span><span class="pi">:</span>
-  <span class="na">parallelism</span><span class="pi">:</span> <span class="m">3</span>
-  <span class="na">completions</span><span class="pi">:</span> <span class="m">3</span>
-  <span class="na">completionMode</span><span class="pi">:</span> <span class="s">Indexed</span>
-  <span class="na">template</span><span class="pi">:</span>
-    <span class="na">spec</span><span class="pi">:</span>
-      <span class="na">restartPolicy</span><span class="pi">:</span> <span class="s">Never</span>
-      <span class="na">containers</span><span class="pi">:</span>
-        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">cleaner</span>
-          <span class="na">image</span><span class="pi">:</span> <span class="s">&lt;ACCOUNT_ID&gt;.dkr.ecr.us-east-1.amazonaws.com/trip-cleaner:latest</span>
-          <span class="na">command</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">/bin/sh"</span><span class="pi">,</span> <span class="s2">"</span><span class="s">-c"</span><span class="pi">]</span>
-          <span class="na">args</span><span class="pi">:</span>
-            <span class="pi">-</span> <span class="pi">|</span>
-              <span class="s">month="$(printf "%02d" "$((JOB_COMPLETION_INDEX + 1))")"</span>
-              <span class="s">python clean_trips.py \</span>
-                <span class="s">--input "s3://dsba6190-yourname-lab2/raw/month=${month}/" \</span>
-                <span class="s">--output "s3://dsba6190-yourname-lab2/cleaned/month=${month}/"</span>
-          <span class="na">env</span><span class="pi">:</span>
-            <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">AWS_DEFAULT_REGION</span>
-              <span class="na">value</span><span class="pi">:</span> <span class="s">us-east-1</span>
-            <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">JOB_COMPLETION_INDEX</span>
-              <span class="na">valueFrom</span><span class="pi">:</span>
-                <span class="na">fieldRef</span><span class="pi">:</span>
-                  <span class="na">fieldPath</span><span class="pi">:</span> <span class="s">metadata.annotations['batch.kubernetes.io/job-completion-index']</span></code></pre>
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: batch/v1
+kind: Job
+metadata:
+  name: trip-cleaning-batch
+spec:
+  parallelism: 3
+  completions: 3
+  completionMode: Indexed
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: cleaner
+          image: &lt;ACCOUNT_ID&gt;.dkr.ecr.us-east-1.amazonaws.com/trip-cleaner:latest
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              month="$(printf "%02d" "$((JOB_COMPLETION_INDEX + 1))")"
+              python clean_trips.py \
+                --input "s3://dsba6190-yourname-lab2/raw/month=${month}/" \
+                --output "s3://dsba6190-yourname-lab2/cleaned/month=${month}/"
+          env:
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1489,10 +1419,10 @@ eksctl create cluster <span class="se">\</span>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">kubectl apply <span class="nt">-f</span> cleaning-job.yaml
-<span class="c"># Watch progress (updates every 5 seconds)</span>
-kubectl get <span class="nb">jobs</span> <span class="nt">--watch</span>
-<span class="c"># Once pods appear, check logs for a specific pod</span>
+<pre class="highlight"><code class="language-bash" data-lang="bash">kubectl apply -f cleaning-job.yaml
+# Watch progress (updates every 5 seconds)
+kubectl get jobs --watch
+# Once pods appear, check logs for a specific pod
 kubectl get pods
 kubectl logs trip-cleaning-batch-0-xxxxx</code></pre>
 </div>
@@ -1506,8 +1436,8 @@ kubectl logs trip-cleaning-batch-0-xxxxx</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">aws s3 <span class="nb">ls </span>s3://dsba6190-yourname-lab2/cleaned/ <span class="nt">--recursive</span>
-<span class="c"># Should show 3 Parquet files, one per month partition</span></code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">aws s3 ls s3://dsba6190-yourname-lab2/cleaned/ --recursive
+# Should show 3 Parquet files, one per month partition</code></pre>
 </div>
 </div>
 <div class="admonitionblock important artifact">
@@ -1546,8 +1476,8 @@ kubectl logs trip-cleaning-batch-0-xxxxx</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash">eksctl delete cluster <span class="nt">--name</span> lab2-cluster <span class="nt">--region</span> us-east-1
-<span class="c"># This takes ~5 minutes and removes the cluster, node group, and VPC resources</span></code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">eksctl delete cluster --name lab2-cluster --region us-east-1
+# This takes ~5 minutes and removes the cluster, node group, and VPC resources</code></pre>
 </div>
 </div>
 <div class="admonitionblock caution">
@@ -1694,7 +1624,7 @@ kubectl logs trip-cleaning-batch-0-xxxxx</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="text">Cluster name: lab2-spark-cluster
+<pre class="highlight"><code class="language-text" data-lang="text">Cluster name: lab2-spark-cluster
 EMR release: emr-7.x.x (latest available)
 Application bundle: Spark (Interactive or Custom — ensure Spark is selected)
 Cluster configuration: Instance groups
@@ -1735,7 +1665,7 @@ EC2 instance profile for EMR: EMR_EC2_DefaultRole</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="text">Step type: Spark application
+<pre class="highlight"><code class="language-text" data-lang="text">Step type: Spark application
 Name: trip-aggregations
 Deploy mode: Cluster
 Application location: s3://dsba6190-yourname-lab2/scripts/spark_aggregations.py
@@ -1761,11 +1691,11 @@ Action on failure: Continue</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="bash"><span class="c"># Hourly aggregation (not partitioned — single directory)</span>
-aws s3 <span class="nb">ls </span>s3://dsba6190-yourname-lab2/aggregated/hourly/
-<span class="c"># Daily summary (partitioned by date)</span>
-aws s3 <span class="nb">ls </span>s3://dsba6190-yourname-lab2/aggregated/daily_summary/
-<span class="c"># Should show prefixes like date=2023-01-01/, date=2023-01-02/, etc.</span></code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash"># Hourly aggregation (not partitioned — single directory)
+aws s3 ls s3://dsba6190-yourname-lab2/aggregated/hourly/
+# Daily summary (partitioned by date)
+aws s3 ls s3://dsba6190-yourname-lab2/aggregated/daily_summary/
+# Should show prefixes like date=2023-01-01/, date=2023-01-02/, etc.</code></pre>
 </div>
 </div>
 <div class="admonitionblock important artifact">
@@ -1941,7 +1871,7 @@ aws s3 <span class="nb">ls </span>s3://dsba6190-yourname-lab2/aggregated/daily_s
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="text">Query result location: s3://dsba6190-yourname-lab2/athena-results/
+<pre class="highlight"><code class="language-text" data-lang="text">Query result location: s3://dsba6190-yourname-lab2/athena-results/
 Expected bucket owner: (leave blank)</code></pre>
 </div>
 </div>
@@ -1957,7 +1887,7 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="sql"><span class="k">CREATE</span> <span class="k">DATABASE</span> <span class="n">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span> <span class="n">lab2_analytics</span><span class="p">;</span></code></pre>
+<pre class="highlight"><code class="language-sql" data-lang="sql">CREATE DATABASE IF NOT EXISTS lab2_analytics;</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1969,17 +1899,17 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="sql"><span class="k">CREATE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">hourly_trips</span> <span class="p">(</span>
-<span class="n">pickup_zone</span> <span class="n">STRING</span><span class="p">,</span>
-<span class="n">hour_of_day</span> <span class="nb">INT</span><span class="p">,</span>
-<span class="n">trip_count</span> <span class="nb">BIGINT</span><span class="p">,</span>
-<span class="n">avg_fare</span> <span class="nb">DOUBLE</span><span class="p">,</span>
-<span class="n">avg_duration_min</span> <span class="nb">DOUBLE</span><span class="p">,</span>
-<span class="n">p90_fare</span> <span class="nb">DOUBLE</span>
-<span class="p">)</span>
-<span class="n">STORED</span> <span class="k">AS</span> <span class="n">PARQUET</span>
-<span class="k">LOCATION</span> <span class="s1">'s3://dsba6190-yourname-lab2/aggregated/hourly/'</span>
-<span class="n">TBLPROPERTIES</span> <span class="p">(</span><span class="s1">'classification'</span><span class="o">=</span><span class="s1">'parquet'</span><span class="p">);</span></code></pre>
+<pre class="highlight"><code class="language-sql" data-lang="sql">CREATE EXTERNAL TABLE lab2_analytics.hourly_trips (
+pickup_zone STRING,
+hour_of_day INT,
+trip_count BIGINT,
+avg_fare DOUBLE,
+avg_duration_min DOUBLE,
+p90_fare DOUBLE
+)
+STORED AS PARQUET
+LOCATION 's3://dsba6190-yourname-lab2/aggregated/hourly/'
+TBLPROPERTIES ('classification'='parquet');</code></pre>
 </div>
 </div>
 <div class="olist arabic">
@@ -1991,17 +1921,17 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="sql"><span class="k">CREATE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">daily_summary</span> <span class="p">(</span>
-<span class="n">pickup_zone</span> <span class="n">STRING</span><span class="p">,</span>
-<span class="n">total_revenue</span> <span class="nb">DOUBLE</span><span class="p">,</span>
-<span class="n">trip_volume</span> <span class="nb">BIGINT</span>
-<span class="p">)</span>
-<span class="n">PARTITIONED</span> <span class="k">BY</span> <span class="p">(</span><span class="nb">date</span> <span class="n">STRING</span><span class="p">)</span>
-<span class="n">STORED</span> <span class="k">AS</span> <span class="n">PARQUET</span>
-<span class="k">LOCATION</span> <span class="s1">'s3://dsba6190-yourname-lab2/aggregated/daily_summary/'</span>
-<span class="n">TBLPROPERTIES</span> <span class="p">(</span><span class="s1">'classification'</span><span class="o">=</span><span class="s1">'parquet'</span><span class="p">);</span>
-<span class="c1">-- Load all partition metadata</span>
-<span class="n">MSCK</span> <span class="n">REPAIR</span> <span class="k">TABLE</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">daily_summary</span><span class="p">;</span></code></pre>
+<pre class="highlight"><code class="language-sql" data-lang="sql">CREATE EXTERNAL TABLE lab2_analytics.daily_summary (
+pickup_zone STRING,
+total_revenue DOUBLE,
+trip_volume BIGINT
+)
+PARTITIONED BY (date STRING)
+STORED AS PARQUET
+LOCATION 's3://dsba6190-yourname-lab2/aggregated/daily_summary/'
+TBLPROPERTIES ('classification'='parquet');
+-- Load all partition metadata
+MSCK REPAIR TABLE lab2_analytics.daily_summary;</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2036,11 +1966,11 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="sql"><span class="k">SELECT</span> <span class="n">pickup_zone</span><span class="p">,</span> <span class="k">SUM</span><span class="p">(</span><span class="n">trip_count</span><span class="p">)</span> <span class="k">AS</span> <span class="n">total_trips</span>
-<span class="k">FROM</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">hourly_trips</span>
-<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">pickup_zone</span>
-<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">total_trips</span> <span class="k">DESC</span>
-<span class="k">LIMIT</span> <span class="mi">10</span><span class="p">;</span></code></pre>
+<pre class="highlight"><code class="language-sql" data-lang="sql">SELECT pickup_zone, SUM(trip_count) AS total_trips
+FROM lab2_analytics.hourly_trips
+GROUP BY pickup_zone
+ORDER BY total_trips DESC
+LIMIT 10;</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2048,10 +1978,10 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="sql"><span class="k">SELECT</span> <span class="n">hour_of_day</span><span class="p">,</span> <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">avg_fare</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">AS</span> <span class="n">mean_fare</span>
-<span class="k">FROM</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">hourly_trips</span>
-<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">hour_of_day</span>
-<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">hour_of_day</span><span class="p">;</span></code></pre>
+<pre class="highlight"><code class="language-sql" data-lang="sql">SELECT hour_of_day, ROUND(AVG(avg_fare), 2) AS mean_fare
+FROM lab2_analytics.hourly_trips
+GROUP BY hour_of_day
+ORDER BY hour_of_day;</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2059,15 +1989,15 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="sql"><span class="c1">-- Run this first WITHOUT a date filter and note Data Scanned:</span>
-<span class="k">SELECT</span> <span class="n">pickup_zone</span><span class="p">,</span> <span class="k">SUM</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">)</span> <span class="k">AS</span> <span class="n">revenue</span>
-<span class="k">FROM</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">daily_summary</span>
-<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">pickup_zone</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">revenue</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">5</span><span class="p">;</span>
-<span class="c1">-- Then run WITH a date filter and compare Data Scanned:</span>
-<span class="k">SELECT</span> <span class="n">pickup_zone</span><span class="p">,</span> <span class="k">SUM</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">)</span> <span class="k">AS</span> <span class="n">revenue</span>
-<span class="k">FROM</span> <span class="n">lab2_analytics</span><span class="p">.</span><span class="n">daily_summary</span>
-<span class="k">WHERE</span> <span class="nb">date</span> <span class="o">=</span> <span class="s1">'2023-01-15'</span>
-<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">pickup_zone</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">revenue</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">5</span><span class="p">;</span></code></pre>
+<pre class="highlight"><code class="language-sql" data-lang="sql">-- Run this first WITHOUT a date filter and note Data Scanned:
+SELECT pickup_zone, SUM(total_revenue) AS revenue
+FROM lab2_analytics.daily_summary
+GROUP BY pickup_zone ORDER BY revenue DESC LIMIT 5;
+-- Then run WITH a date filter and compare Data Scanned:
+SELECT pickup_zone, SUM(total_revenue) AS revenue
+FROM lab2_analytics.daily_summary
+WHERE date = '2023-01-01'
+GROUP BY pickup_zone ORDER BY revenue DESC LIMIT 5;</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2139,175 +2069,6 @@ Expected bucket owner: (leave blank)</code></pre>
 <p>Written analysis of trip patterns, partition pruning impact, and Athena vs. EMR tradeoffs</p>
 </li>
 </ul>
-</div>
-</td>
-</tr>
-</table>
-</div>
-<div style="page-break-after: always;"></div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_part_5_submission">Part 5: Submission</h3>
-<div class="paragraph">
-<p>Collect all artifacts from Parts 1–4 into a single submission package. Organize the files using the folder structure below, then compress the folder into a ZIP archive and upload it to Canvas.</p>
-</div>
-<div class="sect3">
-<h4 id="_submission_structure">Submission Structure</h4>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight"><code data-lang="text">lab2-submission-&lt;lastname&gt;/
-├── part1/
-│   ├── Dockerfile
-│   ├── clean_trips.py
-│   ├── screenshot-docker-run-output.png
-│   └── screenshot-ecr-repository.png
-├── part2/
-│   ├── cleaning-job.yaml
-│   ├── screenshot-kubectl-get-jobs.png
-│   └── screenshot-s3-cleaned-parquet.png
-├── part3/
-│   ├── spark_aggregations.py
-│   ├── screenshot-emr-step-completed.png
-│   └── screenshot-s3-aggregated-output.png
-├── part4/
-│   ├── ddl-statements.sql
-│   ├── screenshot-query-a-top-zones.png
-│   ├── screenshot-query-b-fare-by-hour.png
-│   ├── screenshot-query-c-partition-pruning.png
-│   └── analysis.txt
-└── README.txt</code></pre>
-</div>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_artifact_checklist">Artifact Checklist</h4>
-<div class="paragraph">
-<p>Verify every item is present before submitting.</p>
-</div>
-<div class="paragraph">
-<p><strong>Part 1 — Docker Data Cleaning Pipeline (4 items)</strong></p>
-</div>
-<div class="ulist checklist">
-<ul class="checklist">
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>Dockerfile</code> — the Dockerfile you created in Step 6</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>clean_trips.py</code> — the cleaning script</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-docker-run-output.png</code> — terminal output from <code>docker run</code> showing input row count, rows filtered by each rule, and final output row count</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-ecr-repository.png</code> — ECR console showing the <code>trip-cleaner</code> repository with the <code>latest</code> image tag, size, and push date</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p><strong>Part 2 — EKS Parallel Processing (3 items)</strong></p>
-</div>
-<div class="ulist checklist">
-<ul class="checklist">
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>cleaning-job.yaml</code> — the Kubernetes Job manifest</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-kubectl-get-jobs.png</code> — output of <code>kubectl get jobs</code> showing all 3 completions succeeded</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-s3-cleaned-parquet.png</code> — output of <code>aws s3 ls &#8230;&#8203;cleaned/ --recursive</code> showing one Parquet file per month partition</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p><strong>Part 3 — Spark Analytical Transformations (3 items)</strong></p>
-</div>
-<div class="ulist checklist">
-<ul class="checklist">
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>spark_aggregations.py</code> — the PySpark script</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-emr-step-completed.png</code> — EMR Steps tab showing the <code>trip-aggregations</code> step with "Completed" status</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-s3-aggregated-output.png</code> — S3 listing showing both <code>hourly/</code> and <code>daily_summary/</code> prefixes with Parquet files</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p><strong>Part 4 — Athena Query Layer &amp; Analysis (5 items)</strong></p>
-</div>
-<div class="ulist checklist">
-<ul class="checklist">
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>ddl-statements.sql</code> — the exact CREATE EXTERNAL TABLE statements for both <code>hourly_trips</code> and <code>daily_summary</code>, including the MSCK REPAIR TABLE command</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-query-a-top-zones.png</code> — Query A results with Data Scanned and Run Time visible</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-query-b-fare-by-hour.png</code> — Query B results with Data Scanned and Run Time visible</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>screenshot-query-c-partition-pruning.png</code> — both Query C runs (with and without the date filter) showing the difference in Data Scanned</p>
-</li>
-<li>
-<p><input type="checkbox" data-item-complete="0"> <code>analysis.txt</code> — your 8–12 sentence written analysis covering trip patterns, partition pruning impact, and Athena vs. EMR tradeoffs</p>
-</li>
-</ul>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_readme">README</h4>
-<div class="paragraph">
-<p>Include a plain-text <code>README.txt</code> at the root of your submission folder with:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Your full name and student ID</p>
-</li>
-<li>
-<p>The S3 bucket name you used throughout the lab</p>
-</li>
-<li>
-<p>Any issues encountered and how you resolved them (2–3 sentences per issue, or "No issues encountered")</p>
-</li>
-</ul>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_submission_instructions">Submission Instructions</h4>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Create the folder structure shown above on your local machine.</p>
-</li>
-<li>
-<p>Copy or move each artifact into the correct subfolder. Rename screenshots to match the names in the checklist so graders can locate them quickly.</p>
-</li>
-<li>
-<p>For <code>ddl-statements.sql</code>, paste the exact SQL you ran in the Athena query editor (both CREATE TABLE statements and the MSCK REPAIR TABLE command). For <code>analysis.txt</code>, paste your written analysis from Part 4, Step 6.</p>
-</li>
-<li>
-<p>Compress the top-level folder into a ZIP archive: <code>lab2-submission-&lt;lastname&gt;.zip</code></p>
-</li>
-<li>
-<p>Upload the ZIP to the <strong>Lab 2</strong> assignment on Canvas before the deadline.</p>
-</li>
-</ol>
-</div>
-<div class="admonitionblock caution">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-caution" title="Caution"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>Screenshots must be legible. If text in a screenshot is too small to read, crop or zoom in on the relevant portion and re-capture. Illegible screenshots will receive partial or no credit.</p>
 </div>
 </td>
 </tr>
@@ -2389,7 +2150,7 @@ Expected bucket owner: (leave blank)</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-02-16 14:16:30 -0500
+Last updated 2026-02-19 10:49:53 -0500
 </div>
 </div>
 </body>
